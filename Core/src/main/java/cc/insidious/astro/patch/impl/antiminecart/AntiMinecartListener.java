@@ -17,8 +17,6 @@ import org.bukkit.inventory.ItemStack;
 public class AntiMinecartListener implements Listener {
     @EventHandler
     public void onPlace(BlockPlaceEvent event) {
-        if(!MainConfig.ANTI_MINECART) return;
-
         Block block = event.getBlock();
         Player player = event.getPlayer();
 
@@ -48,7 +46,6 @@ public class AntiMinecartListener implements Listener {
         ItemStack block = event.getItem().getItemStack();
         Player player = event.getPlayer();
 
-        if(!MainConfig.ANTI_MINECART) return;
         if(block.getType().toString().toLowerCase().contains("minecart")){
             event.setCancelled(true);
             AstroUtil.sendError(player, LangConfig.MINECARTS_DISABLED);
@@ -60,7 +57,6 @@ public class AntiMinecartListener implements Listener {
         ItemStack block = event.getRecipe().getResult();
         Player player = (Player) event.getWhoClicked();
 
-        if(!MainConfig.ANTI_MINECART) return;
         if(block.getType().toString().toLowerCase().contains("minecart")){
             event.getCurrentItem().setItemMeta(null);
             event.setCancelled(true);

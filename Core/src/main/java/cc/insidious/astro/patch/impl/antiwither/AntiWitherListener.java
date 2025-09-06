@@ -1,6 +1,5 @@
 package cc.insidious.astro.patch.impl.antiwither;
 
-import cc.insidious.astro.config.MainConfig;
 import com.cryptomorin.xseries.XMaterial;
 import org.bukkit.entity.Skeleton;
 import org.bukkit.entity.Skeleton.SkeletonType;
@@ -12,7 +11,6 @@ public class AntiWitherListener implements Listener {
 
     @EventHandler
     public void onEntityDeath(EntityDeathEvent event) {
-        if(!MainConfig.ANTI_MINECART) return;
         if (!(event.getEntity() instanceof Skeleton)) return;
 
         Skeleton skeleton = (Skeleton) event.getEntity();

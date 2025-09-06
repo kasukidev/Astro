@@ -8,8 +8,11 @@ import cc.insidious.astro.patch.impl.antigopple.AntiGopplePatch;
 import cc.insidious.astro.patch.impl.antiminecart.AntiMinecartPatch;
 import cc.insidious.astro.patch.impl.antiwither.AntiWitherPatch;
 import cc.insidious.astro.patch.impl.autorespawn.AutoRespawnPatch;
+import cc.insidious.astro.patch.impl.deathxp.DeathXPPatch;
+import cc.insidious.astro.patch.impl.enderpearlcooldown.EnderpearlCooldownPatch;
 import cc.insidious.astro.patch.impl.entitydupe.EntityDupePatch;
 import cc.insidious.astro.patch.impl.nofall.NoFallPatch;
+import cc.insidious.astro.patch.impl.xpmultiplier.XPMultiplierPatch;
 
 import java.util.Collection;
 import java.util.Map;
@@ -55,7 +58,10 @@ public class PatchHandler implements IPatchHandler {
                         new EntityDupePatch(this.instance, "EntityDupe"),
                         new AntiCustomCraftPatch(this.instance, "AntiCustomCraft"),
                         new AntiMinecartPatch(this.instance, "AntiMinecart"),
-                        new AntiWitherPatch(this.instance, "AntiWither"))
+                        new AntiWitherPatch(this.instance, "AntiWither"),
+                        new DeathXPPatch(this.instance, "DeathExpBottle"),
+                        new EnderpearlCooldownPatch(this.instance, "EnderPearlCooldown"),
+                        new XPMultiplierPatch(this.instance, "ExpMultiplier"))
                 .forEach(patch -> {
                     this.registerPatch(patch);
                     patch.register();

@@ -1,6 +1,7 @@
 package cc.insidious.astro.patch.impl.entitydupe;
 
 import cc.insidious.astro.api.patch.wrapper.AbstractPatch;
+import cc.insidious.astro.config.MainConfig;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -13,6 +14,10 @@ public class EntityDupePatch extends AbstractPatch {
 
     @Override
     public void register() {
+        if(!MainConfig.ENTITY_DUPE_PATCHES){
+            return;
+        }
+
         this.antiPortalListener = new EntityDupeListener();
         JavaPlugin owner = this.getOwner();
         owner.getServer().getPluginManager().registerEvents(this.antiPortalListener, owner);

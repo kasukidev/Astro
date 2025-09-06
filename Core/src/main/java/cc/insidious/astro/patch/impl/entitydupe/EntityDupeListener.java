@@ -1,7 +1,6 @@
 package cc.insidious.astro.patch.impl.entitydupe;
 
 import cc.insidious.astro.config.LangConfig;
-import cc.insidious.astro.config.MainConfig;
 import cc.insidious.astro.util.AstroUtil;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.Player;
@@ -18,7 +17,7 @@ public class EntityDupeListener implements Listener {
 
     @EventHandler
     public void onPortalUse(EntityPortalEvent event) {
-        if (!MainConfig.ENTITY_DUPE_PATCHES || event.getEntity() instanceof Player){
+        if (event.getEntity() instanceof Player){
             return;
         }
 
@@ -27,7 +26,7 @@ public class EntityDupeListener implements Listener {
 
     @EventHandler
     public void onCreatureSpawn(CreatureSpawnEvent event) {
-        if (!MainConfig.ENTITY_DUPE_PATCHES || event.getEntity() == null) {
+        if (event.getEntity() == null) {
             return;
         }
 
@@ -36,7 +35,7 @@ public class EntityDupeListener implements Listener {
 
     @EventHandler
     public void onPlayerMount(EntityMountEvent event) {
-        if (!MainConfig.ENTITY_DUPE_PATCHES || !(event.getEntity() instanceof Player)) {
+        if (!(event.getEntity() instanceof Player)) {
             return;
         }
 
@@ -58,7 +57,7 @@ public class EntityDupeListener implements Listener {
 
     @EventHandler
     public void onVillagerTrade(InventoryOpenEvent event){
-        if(!MainConfig.ENTITY_DUPE_PATCHES || !event.getInventory().getType().equals(InventoryType.MERCHANT)){
+        if(!event.getInventory().getType().equals(InventoryType.MERCHANT)){
             return;
         }
 

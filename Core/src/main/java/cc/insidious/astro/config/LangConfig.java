@@ -26,11 +26,14 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "no_mounting")
     public static String NO_VILLAGER_TRADING = "&cYou &ncannot&c trade with villagers.";
 
-    @ConfigAnnotation(path = "no_invis_potions")
-    public static String NO_INVIS_POTIONS = "&cYou &ncannot&c brew or use invisibility potions.";
-
     @ConfigAnnotation(path = "minecarts_disabled")
     public static String MINECARTS_DISABLED = "&cYou &ncannot&c use or place minecarts.";
+
+    @ConfigAnnotation(path = "boats_disabled")
+    public static String NO_BOATS = "&cYou &ncannot&c use boats.";
+
+    @ConfigAnnotation(path = "enderpearl_cooldown.cooldown_active")
+    public static String ENDERPEARL_COOLDOWN_ACTIVE = "&cYou cannot use an enderpearl for %time%s!";
 
 
     public LangConfig(JavaPlugin plugin) {
