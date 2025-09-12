@@ -51,7 +51,7 @@ public class EnderpearlCooldownListener implements Listener {
     public void onPlayerTeleport(PlayerTeleportEvent event){
         Player player = event.getPlayer();
 
-        if(event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL && !event.isCancelled()) {
+        if(event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL && !event.isCancelled() && !player.hasPermission("astro.enderpearl_cooldown_bypass")) {
             return;
         }
 

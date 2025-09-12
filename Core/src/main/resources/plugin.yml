@@ -1,9 +1,10 @@
 name: Astro
 version: 1.0-SNAPSHOT
 api-version: 1.13
+description: "Patches similar to Arkkit"
+main: cc.insidious.astro.AstroPlugin
 authors:
   - Insidious Development
   - KasukiDev
-  - Scifi990
-description: "Patches and stuff"
-main: cc.insidious.astro.AstroPlugin
+depend:
+  - Atlas
