@@ -2,6 +2,7 @@ package cc.insidious.astro.utilities.item;
 
 import cc.insidious.astro.utilities.CC;
 import com.cryptomorin.xseries.XMaterial;
+import de.tr7zw.changeme.nbtapi.NBTItem;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
@@ -58,5 +59,14 @@ public class ItemBuilder {
   public ItemStack build() {
     this.itemStack.setItemMeta(this.itemMeta);
     return this.itemStack;
+  }
+
+  public ItemStack buildWithNBT(String id) {
+    this.itemStack.setItemMeta(this.itemMeta);
+
+    NBTItem nbtItem = new NBTItem(this.itemStack);
+    nbtItem.setString("customItem", id);
+
+    return nbtItem.getItem();
   }
 }

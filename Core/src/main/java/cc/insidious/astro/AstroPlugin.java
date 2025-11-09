@@ -6,6 +6,7 @@ import cc.insidious.astro.registration.data.ConfigRegistrationHandler;
 import cc.insidious.astro.registration.data.ModuleRegistrationHandler;
 import cc.insidious.astro.registration.gameplay.CommandRegistrationHandler;
 import cc.insidious.astro.registration.gameplay.ListenerRegistrationHandler;
+import com.samjakob.spigui.SpiGUI;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -15,11 +16,13 @@ import java.util.stream.Stream;
 public class AstroPlugin extends JavaPlugin {
 
     private AstroAPI astroAPI;
+    public SpiGUI spiGUI;
 
     @Override
     public void onEnable() {
         new ConfigRegistrationHandler(this).registerObjects();
         this.astroAPI = new AstroAPI();
+        this.spiGUI = new SpiGUI(this);
 
         Stream.of(
                         new ModuleRegistrationHandler(this, this.astroAPI),

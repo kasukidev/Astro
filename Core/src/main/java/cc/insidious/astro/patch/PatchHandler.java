@@ -52,16 +52,16 @@ public class PatchHandler implements IPatchHandler {
 
     @Override
     public void load() {
-        Stream.of(new NoFallPatch(this.instance, "NoFall"),
-                        new AutoRespawnPatch(this.instance, "AutoRespawn"),
-                        new AntiGopplePatch(this.instance, "AntiGopple"),
-                        new EntityDupePatch(this.instance, "EntityDupe"),
-                        new AntiCustomCraftPatch(this.instance, "AntiCustomCraft"),
-                        new AntiMinecartPatch(this.instance, "AntiMinecart"),
-                        new AntiWitherPatch(this.instance, "AntiWither"),
-                        new DeathXPPatch(this.instance, "DeathExpBottle"),
-                        new EnderpearlCooldownPatch(this.instance, "EnderPearlCooldown"),
-                        new XPMultiplierPatch(this.instance, "ExpMultiplier"))
+        Stream.of(new NoFallPatch(this.instance, "NOFALL"),
+                        new AutoRespawnPatch(this.instance, "AUTORESPAWN"),
+                        new AntiGopplePatch(this.instance, "ANTIGOPPLE"),
+                        new EntityDupePatch(this.instance, "ENTITYDUPE"),
+                        new AntiCustomCraftPatch(this.instance, "ANTICUSTOMCRAFT"),
+                        new AntiMinecartPatch(this.instance, "ANTIMINECART"),
+                        new AntiWitherPatch(this.instance, "ANTIWITHER"),
+                        new DeathXPPatch(this.instance, "DEATHEXPBOTTLE"),
+                        new EnderpearlCooldownPatch(this.instance, "ENDERPEARLCOOLDOWN"),
+                        new XPMultiplierPatch(this.instance, "EXPMULTIPLIER"))
                 .forEach(patch -> {
                     this.registerPatch(patch);
                     patch.register();
