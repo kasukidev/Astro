@@ -4,6 +4,7 @@ import cc.insidious.astro.api.customitem.wrapper.AbstractCustomItem;
 import cc.insidious.astro.utilities.item.ItemBuilder;
 import com.cryptomorin.xseries.XMaterial;
 import com.google.common.collect.Lists;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
@@ -58,7 +59,7 @@ public class TestDirt extends AbstractCustomItem {
 
     @Override
     public void onApply(InventoryClickEvent event, Player player, ItemStack appliedTo){
+        Bukkit.getLogger().info("[CustomItems] Applying " + this.getCustomItemID() + " to " + appliedTo.getType().name());
         event.setCancelled(true);
-        System.out.println("Applying thingy properly - " + this.getCustomItemID() + " to " + appliedTo.getType().name());
     }
 }

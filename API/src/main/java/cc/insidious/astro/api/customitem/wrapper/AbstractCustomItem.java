@@ -2,6 +2,7 @@ package cc.insidious.astro.api.customitem.wrapper;
 
 import com.cryptomorin.xseries.XMaterial;
 import lombok.Getter;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
@@ -29,6 +30,6 @@ public abstract class AbstractCustomItem {
     public abstract boolean isApplicable();
 
     public void onApply(InventoryClickEvent event, Player player, ItemStack appliedTo) {
-        System.out.println("Applying " + this.customItemID + " to " + appliedTo.getType().name());
+
     }
 }

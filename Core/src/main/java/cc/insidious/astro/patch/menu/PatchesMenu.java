@@ -4,6 +4,7 @@ import cc.insidious.astro.AstroPlugin;
 import cc.insidious.astro.api.patch.handler.IPatchHandler;
 import cc.insidious.astro.api.patch.wrapper.AbstractPatch;
 import com.cryptomorin.xseries.XMaterial;
+import com.google.common.collect.Lists;
 import com.samjakob.spigui.buttons.SGButton;
 import com.samjakob.spigui.item.ItemBuilder;
 import com.samjakob.spigui.menu.SGMenu;
@@ -32,7 +33,7 @@ public class PatchesMenu {
     private SGButton getPatchDisplayButton(AbstractPatch patch){
         return new SGButton(new ItemBuilder(XMaterial.EMERALD.parseItem())
                 .name("&6&l" + patch.getPatchId().toUpperCase())
-                .lore(List.of(
+                .lore(Lists.newArrayList(
                         "&6&l* &eInternal: &f" + patch.getPatchId(),
                         "&6&l* &eOwning Plugin: &f" + patch.getOwner()
                 ))
