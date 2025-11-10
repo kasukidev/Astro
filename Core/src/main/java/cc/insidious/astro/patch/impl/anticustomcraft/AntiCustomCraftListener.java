@@ -16,6 +16,7 @@ public class AntiCustomCraftListener implements Listener {
         Player player = (Player) event.getWhoClicked();
 
         for(ItemStack item : event.getInventory()){
+            if(item == null) continue;
             if(!item.hasItemMeta()) continue;
             ItemMeta meta = item.getItemMeta();
             if(!meta.hasLore()) continue;

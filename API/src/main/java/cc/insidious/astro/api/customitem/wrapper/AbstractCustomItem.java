@@ -32,4 +32,14 @@ public abstract class AbstractCustomItem {
     public void onApply(InventoryClickEvent event, Player player, ItemStack appliedTo) {
 
     }
+
+    public void removeFromCursor(InventoryClickEvent event) {
+        ItemStack cursor = event.getCursor();
+        if(cursor.getAmount() <= 1){
+            event.setCurrentItem(null);
+            return;
+        }
+
+        cursor.setAmount(cursor.getAmount() - 1);
+    }
 }
