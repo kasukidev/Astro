@@ -85,6 +85,7 @@ dependencies {
     compileOnly('org.spigotmc:spigot-api:1.8-R0.1-SNAPSHOT')
     compileOnly('org.xerial:sqlite-jdbc:3.47.0.0')
     compileOnly('com.google.protobuf:protobuf-java:4.28.2')
+    compileOnly('de.tr7zw:item-nbt-api:2.15.2')
     compileOnly('com.github.cryptomorin:XSeries:13.2.0')
     compileOnly('com.github.ben-manes.caffeine:caffeine:2.9.3')
     compileOnly project(':Utilities')

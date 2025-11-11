@@ -33,7 +33,7 @@ public class CustomItemMenu {
         lore.add("&6&lOwner: &e" + customItem.getOwner().getName());
 
         return new SGButton(new ItemBuilder(customItem.getMaterial().parseItem())
-                .name(customItem.getDisplayName())
+                .name(customItem.getDisplayName().replace("%chance%", "100"))
                 .lore(lore)
                 .build()).withListener(event -> {
             Player player = (Player) event.getWhoClicked();

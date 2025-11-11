@@ -4,12 +4,14 @@ import cc.insidious.astro.AstroPlugin;
 import cc.insidious.astro.api.customitem.handler.ICustomItemHandler;
 import cc.insidious.astro.api.customitem.wrapper.AbstractCustomItem;
 import cc.insidious.astro.util.AstroUtil;
+import cc.insidious.astro.utilities.CC;
 import com.cryptomorin.xseries.XMaterial;
 import de.tr7zw.changeme.nbtapi.NBTItem;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -49,7 +51,7 @@ public class CustomItemListener implements Listener {
 
         event.setCancelled(true);
 
-        if(event.getWhoClicked() instanceof Player){
+        if (event.getWhoClicked() instanceof Player) {
             Player player = (Player) event.getWhoClicked();
             AstroUtil.sendError(player, "&cYou may not use custom items in crafting recipes!");
         }
@@ -81,9 +83,32 @@ public class CustomItemListener implements Listener {
         event.setCancelled(true);
     }
 
-    public Optional<AbstractCustomItem> getCustomItemFromItemStack(ItemStack itemStack){
+    @EventHandler
+    public void onItemShoot(ProjectileLaunchEvent event) {
+        if (!(event.getEntity().getShooter() instanceof Player)) return;
+
+        Player player = (Player) event.getEntity().getShooter();
+        ItemStack currentItem = player.getInventory().getItemInHand();
+        if (currentItem == null || currentItem.getType().equals(XMaterial.AIR.get())) return;
+
+
+        NBTItem nbtItem = new NBTItem(currentItem);
+        if (!nbtItem.hasTag("customItem")) {
+            return;
+        }
+
+        AbstractCustomItem customItem = this.getCustomItemFromItemStack(currentItem).orElse(null);
+
+        if (customItem == null) return;
+
+        if (customItem.isThrowable) return;
+        player.sendMessage(CC.chat("&c&l(!) &cYou may not throw this custom item!"));
+        event.setCancelled(true);
+    }
+
+    public Optional<AbstractCustomItem> getCustomItemFromItemStack(ItemStack itemStack) {
         NBTItem nbtItem = new NBTItem(itemStack);
-        if(!nbtItem.hasTag("customItem")) return Optional.empty();
+        if (!nbtItem.hasTag("customItem")) return Optional.empty();
 
         String customItemID = nbtItem.getString("customItem");
         return this.customItemHandler.getCustomItem(customItemID);

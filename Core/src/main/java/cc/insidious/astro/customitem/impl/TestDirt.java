@@ -39,17 +39,7 @@ public class TestDirt extends AbstractCustomItem {
         return new ItemBuilder(this.getMaterial())
                 .setName(this.getDisplayName())
                 .setLore(this.getLore())
-                .buildWithNBT(this.getCustomItemID());
-    }
-
-    @Override
-    public boolean isCraftable() {
-        return false;
-    }
-
-    @Override
-    public boolean isPlaceable() {
-        return false;
+                .buildWithCustomItemNBT(this.getCustomItemID());
     }
 
     @Override
