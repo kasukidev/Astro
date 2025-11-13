@@ -3,6 +3,7 @@ package cc.insidious.astro.patch.menu;
 import cc.insidious.astro.AstroPlugin;
 import cc.insidious.astro.api.patch.handler.IPatchHandler;
 import cc.insidious.astro.patch.menu.items.BackItem;
+import cc.insidious.astro.patch.menu.items.CurrentPageItem;
 import cc.insidious.astro.patch.menu.items.FowardItem;
 import cc.insidious.astro.patch.menu.items.PatchItem;
 import cc.insidious.astro.utilities.item.ItemBuilder;
@@ -39,11 +40,12 @@ public class PatchMenu {
 
         Gui gui = PagedGui.items().setStructure(
                 "x x x x x x x x x",
-                "# # # < # > # # #")
+                "# # # < + > # # #")
                 .addIngredient('x', Markers.CONTENT_LIST_SLOT_HORIZONTAL)
                 .addIngredient('#', border)
                 .addIngredient('>', new FowardItem())
                 .addIngredient('<', new BackItem())
+                .addIngredient('+', new CurrentPageItem())
                 .setContent(items)
                 .build();
 
