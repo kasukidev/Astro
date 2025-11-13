@@ -2,14 +2,21 @@ package cc.insidious.astro.customitem.menu;
 
 import cc.insidious.astro.AstroPlugin;
 import cc.insidious.astro.api.customitem.handler.ICustomItemHandler;
-import cc.insidious.astro.api.customitem.wrapper.AbstractCustomItem;
-import com.samjakob.spigui.buttons.SGButton;
-import com.samjakob.spigui.item.ItemBuilder;
-import com.samjakob.spigui.menu.SGMenu;
+import cc.insidious.astro.customitem.menu.items.CustomItemDisplayItem;
+import cc.insidious.astro.customitem.menu.items.ScrollUpItem;
+import cc.insidious.astro.customitem.menu.items.ScrolldownItem;
+import com.cryptomorin.xseries.XMaterial;
 import org.bukkit.entity.Player;
+import xyz.xenondevs.invui.gui.Gui;
+import xyz.xenondevs.invui.gui.ScrollGui;
+import xyz.xenondevs.invui.gui.structure.Markers;
+import xyz.xenondevs.invui.item.Item;
+import xyz.xenondevs.invui.item.builder.ItemBuilder;
+import xyz.xenondevs.invui.item.impl.SimpleItem;
+import xyz.xenondevs.invui.window.Window;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CustomItemMenu {
     private final AstroPlugin instance;
@@ -21,25 +28,31 @@ public class CustomItemMenu {
     }
 
     public void openMenu(Player player){
-        SGMenu menu = this.instance.getSpiGUI().create("Custom Items", 5);
-        menu.setAutomaticPaginationEnabled(true);
-        this.customItemHandler.getAllCustomItems().forEach(item -> menu.addButton(this.getCustomItemDisplay(item)));
-        player.openInventory(menu.getInventory());
-    }
+        Item border = new SimpleItem(new ItemBuilder(XMaterial.BLACK_STAINED_GLASS_PANE.parseItem()).setDisplayName(""));
+        List<Item> items = customItemHandler.getAllCustomItems().stream()
+                .map(CustomItemDisplayItem::new)
+                .collect(Collectors.toList());
 
-    private SGButton getCustomItemDisplay(AbstractCustomItem customItem){
-        List<String> lore = new ArrayList<>(customItem.getLore());
-        lore.add("");
-        lore.add("&6&lOwner: &e" + customItem.getOwner().getName());
+        Gui gui = ScrollGui.items()
+                .setStructure(
+                        "x x x x x x x x u",
+                        "x x x x x x x x #",
+                        "x x x x x x x x #",
+                        "x x x x x x x x #",
+                        "x x x x x x x x #",
+                        "x x x x x x x x d")
+                .addIngredient('x', Markers.CONTENT_LIST_SLOT_HORIZONTAL)
+                .addIngredient('#', border)
+                .addIngredient('u', new ScrollUpItem())
+                .addIngredient('d', new ScrolldownItem())
+                .setContent(items)
+                .build();
 
-        return new SGButton(new ItemBuilder(customItem.getMaterial().parseItem())
-                .name(customItem.getDisplayName().replace("%chance%", "100"))
-                .lore(lore)
-                .build()).withListener(event -> {
-            Player player = (Player) event.getWhoClicked();
-            if(!player.isOp()) return;
+        Window window = Window.single()
+                .setViewer(player)
+                .setTitle("Custom Items")
+                .setGui(gui).build();
 
-            player.getInventory().addItem(customItem.getItem());
-        });
+        window.open();
     }
 }

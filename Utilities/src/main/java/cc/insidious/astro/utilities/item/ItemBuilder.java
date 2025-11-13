@@ -31,6 +31,15 @@ public class ItemBuilder {
     return this;
   }
 
+  public ItemBuilder addLoreLines(List<String> lore){
+    if(this.itemMeta.hasLore()){
+      this.itemMeta.getLore().addAll(CC.chat(lore));
+    }else{
+      this.itemMeta.setLore(CC.chat(lore));
+    }
+    return this;
+  }
+
   public ItemBuilder setAmount(int amount) {
     this.itemStack.setAmount(Math.max(1, amount));
     return this;

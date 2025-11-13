@@ -1,8 +1,10 @@
 package cc.insidious.astro.utilities;
 
 import lombok.experimental.UtilityClass;
+import net.md_5.bungee.chat.ComponentSerializer;
 import org.bukkit.ChatColor;
 
+import java.awt.*;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

@@ -50,6 +50,5 @@ public class TestDirt extends AbstractCustomItem {
     @Override
     public void onApply(InventoryClickEvent event, Player player, ItemStack appliedTo){
         Bukkit.getLogger().info("[CustomItems] Applying " + this.getCustomItemID() + " to " + appliedTo.getType().name());
-        event.setCancelled(true);
     }
 }

@@ -43,6 +43,7 @@ public abstract class AbstractCustomItem {
         ItemStack cursor = event.getCursor();
         if(cursor.getAmount() <= 1){
             Player player = (Player) event.getWhoClicked();
+            player.setItemOnCursor(null);
             return;
         }
 

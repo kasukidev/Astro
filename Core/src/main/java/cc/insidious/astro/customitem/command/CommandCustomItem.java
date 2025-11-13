@@ -15,8 +15,9 @@ public class CommandCustomItem {
 
     @Command(label = "customitem", aliases = {"customitems"}, permission = "astro.customitem")
     public void executeCustomItem(Player player){
-        CustomItemMenu customItemMenu = new CustomItemMenu(this.instance);
-        customItemMenu.openMenu(player);
+        CustomItemMenu customItemMenuNew = new CustomItemMenu(instance);
+        customItemMenuNew.openMenu(player);
+
         player.playSound(player.getLocation(), XSound.ENTITY_BAT_TAKEOFF.get(), 1, 1.2f);
     }
 }

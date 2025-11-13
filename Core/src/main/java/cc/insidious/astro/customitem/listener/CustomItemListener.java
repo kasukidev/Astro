@@ -7,6 +7,7 @@ import cc.insidious.astro.util.AstroUtil;
 import cc.insidious.astro.utilities.CC;
 import com.cryptomorin.xseries.XMaterial;
 import de.tr7zw.changeme.nbtapi.NBTItem;
+import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -76,6 +77,11 @@ public class CustomItemListener implements Listener {
         if (this.getCustomItemFromItemStack(target)
                 .map(targetItem -> targetItem.getCustomItemID().equalsIgnoreCase(cursorItem.getCustomItemID()))
                 .orElse(false)) {
+            return;
+        }
+
+        if(player.getGameMode().equals(GameMode.CREATIVE)){
+            AstroUtil.sendError(player, "&cYou may not apply custom items in creative!");
             return;
         }
 
