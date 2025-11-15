@@ -1,8 +1,9 @@
-package cc.insidious.astro.customitem.menu.items;
+package cc.insidious.astro.customitem.menu.customitem.items;
 
+import cc.insidious.astro.AstroPlugin;
 import cc.insidious.astro.api.customitem.wrapper.AbstractCustomItem;
+import cc.insidious.astro.customitem.menu.percent.PercentBuilderMenu;
 import cc.insidious.astro.util.AstroUtil;
-import cc.insidious.astro.utilities.CC;
 import cc.insidious.astro.utilities.item.ItemBuilder;
 import com.google.common.collect.Lists;
 import org.bukkit.entity.Player;
@@ -15,15 +16,17 @@ import xyz.xenondevs.invui.item.impl.SimpleItem;
 
 public class CustomItemDisplayItem extends AbstractItem {
     private final AbstractCustomItem customItem;
+    private final AstroPlugin instance;
 
-    public CustomItemDisplayItem(AbstractCustomItem customItem) {
+    public CustomItemDisplayItem(AbstractCustomItem customItem, AstroPlugin instance) {
         this.customItem = customItem;
+        this.instance = instance;
     }
 
     @Override
     public ItemProvider getItemProvider() {
         ItemBuilder itemBuilder = new ItemBuilder(customItem.getMaterial())
-                .setName(customItem.getDisplayName().replace("%chance%", String.valueOf((int) customItem.getChance())))
+                .setName(customItem.getDisplayName().replace("%chance%", "100"))
                 .setLore(customItem.getLore())
                 .addLoreLines(Lists.newArrayList("", "&6&lOwner: &f" + customItem.getOwner().getName()));
 
@@ -34,6 +37,12 @@ public class CustomItemDisplayItem extends AbstractItem {
     @Override
     public void handleClick(@NotNull ClickType clickType, @NotNull Player player, @NotNull InventoryClickEvent inventoryClickEvent) {
         if(!player.isOp()) return;
+        if(customItem.isUseChance()){
+            PercentBuilderMenu builderMenu = new PercentBuilderMenu(this.instance, this.customItem);
+            builderMenu.openMenu(player);
+            return;
+        }
+
         player.getInventory().addItem(customItem.getItem());
         AstroUtil.sendSuccess(player, "&a&l+1x " + customItem.getDisplayName());
     }

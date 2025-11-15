@@ -1,4 +1,4 @@
-package cc.insidious.astro.customitem.menu.items;
+package cc.insidious.astro.customitem.menu.shared;
 
 import cc.insidious.astro.utilities.item.ItemBuilder;
 import com.cryptomorin.xseries.XMaterial;
@@ -19,6 +19,7 @@ public class ScrollUpItem extends ScrollItem {
                 .setName("&a&lScroll Up &7(Click)");
 
         if (!scrollGui.canScroll(-1))
+            itemBuilder.setType(XMaterial.BARRIER.parseMaterial());
             itemBuilder.addLoreLines(Lists.newArrayList("&7You may not scroll further up"));
 
         return new SimpleItem(itemBuilder.build()).getItemProvider();

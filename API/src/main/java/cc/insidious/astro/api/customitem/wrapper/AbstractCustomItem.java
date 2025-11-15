@@ -34,6 +34,7 @@ public abstract class AbstractCustomItem {
     public boolean isPlaceable = false;
     public boolean isApplicable = false;
     public boolean isThrowable = false;
+    public boolean useChance = false;
 
     public void onApply(InventoryClickEvent event, Player player, ItemStack appliedTo) {
 

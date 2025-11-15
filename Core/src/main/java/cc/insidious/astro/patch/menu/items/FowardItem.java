@@ -16,7 +16,7 @@ public class FowardItem extends PageItem {
     @Override
     public ItemProvider getItemProvider(PagedGui<?> gui) {
         ItemBuilder builder = new ItemBuilder(XMaterial.ARROW)
-                .setName("&a&lPrevious Page")
+                .setName("&a&lNext Page")
                 .addLoreLines(Lists.newArrayList(
                         gui.hasNextPage() ? "&7Go to page &a" + (gui.getCurrentPage() + 2) + "&7/&a" + gui.getPageAmount()
                                 : "&7There are no more pages"

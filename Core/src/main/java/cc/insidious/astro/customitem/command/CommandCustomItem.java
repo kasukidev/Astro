@@ -1,7 +1,7 @@
 package cc.insidious.astro.customitem.command;
 
 import cc.insidious.astro.AstroPlugin;
-import cc.insidious.astro.customitem.menu.CustomItemMenu;
+import cc.insidious.astro.customitem.menu.customitem.CustomItemMenu;
 import cc.insidious.fethmusmioma.annotation.Command;
 import com.cryptomorin.xseries.XSound;
 import org.bukkit.entity.Player;

@@ -1,10 +1,10 @@
-package cc.insidious.astro.customitem.menu;
+package cc.insidious.astro.customitem.menu.customitem;
 
 import cc.insidious.astro.AstroPlugin;
 import cc.insidious.astro.api.customitem.handler.ICustomItemHandler;
-import cc.insidious.astro.customitem.menu.items.CustomItemDisplayItem;
-import cc.insidious.astro.customitem.menu.items.ScrollUpItem;
-import cc.insidious.astro.customitem.menu.items.ScrolldownItem;
+import cc.insidious.astro.customitem.menu.customitem.items.CustomItemDisplayItem;
+import cc.insidious.astro.customitem.menu.shared.ScrollUpItem;
+import cc.insidious.astro.customitem.menu.shared.ScrolldownItem;
 import com.cryptomorin.xseries.XMaterial;
 import org.bukkit.entity.Player;
 import xyz.xenondevs.invui.gui.Gui;
@@ -18,7 +18,7 @@ import xyz.xenondevs.invui.window.Window;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class CustomItemMenu {
+public class CustomItemMenu  {
     private final AstroPlugin instance;
     private final ICustomItemHandler customItemHandler;
 
@@ -30,7 +30,7 @@ public class CustomItemMenu {
     public void openMenu(Player player){
         Item border = new SimpleItem(new ItemBuilder(XMaterial.BLACK_STAINED_GLASS_PANE.parseItem()).setDisplayName(""));
         List<Item> items = customItemHandler.getAllCustomItems().stream()
-                .map(CustomItemDisplayItem::new)
+                .map(item -> new CustomItemDisplayItem(item, this.instance))
                 .collect(Collectors.toList());
 
         Gui gui = ScrollGui.items()
