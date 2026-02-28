@@ -51,6 +51,14 @@ public abstract class AbstractCustomItem {
         cursor.setAmount(cursor.getAmount() - 1);
     }
 
+    public boolean rollChance(ItemStack itemStack) {
+        double rollChance = this.getChance(itemStack);
+        if (rollChance <= 0) return false;
+        if (rollChance >= 100) return true;
+
+        return Math.random() * 100 <= rollChance;
+    }
+
     public double getChance(ItemStack item) {
         if (item == null) return this.chance;
         NBTItem nbt = new NBTItem(item);

@@ -44,7 +44,7 @@ public class ChangeItem extends AbstractItem {
     public void handleClick(@NotNull ClickType clickType, @NotNull Player player, @NotNull InventoryClickEvent event) {
         this.builderMenu.updatePercentage(incrementAmount);
         this.builderMenu.openMenu(player);
-        AstroUtil.sendSuccess(player, "&a" + capitalize(type) + "ing " + Math.abs(incrementAmount) + "% to this custom item!");
+        AstroUtil.sendSuccess(player, "&a" + this.capitalize(type) + "ing " + Math.abs(incrementAmount) + "% to this custom item!");
     }
 
     public String capitalize(String word) {

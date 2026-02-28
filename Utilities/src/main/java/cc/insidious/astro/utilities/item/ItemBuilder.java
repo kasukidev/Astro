@@ -31,12 +31,13 @@ public class ItemBuilder {
     return this;
   }
 
-  public ItemBuilder addLoreLines(List<String> lore){
-    if(this.itemMeta.hasLore()){
-      this.itemMeta.getLore().addAll(CC.chat(lore));
-    }else{
-      this.itemMeta.setLore(CC.chat(lore));
-    }
+  public ItemBuilder addLoreLines(List<String> lore) {
+    List<String> current = this.itemMeta.hasLore()
+            ? this.itemMeta.getLore()
+            : new java.util.ArrayList<>();
+
+    current.addAll(CC.chat(lore));
+    this.itemMeta.setLore(current);
     return this;
   }
 

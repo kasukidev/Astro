@@ -25,7 +25,10 @@ public class DisplayItem extends AbstractItem {
     public ItemProvider getItemProvider() {
         ItemBuilder builder = new ItemBuilder(customItem.getMaterial())
                 .setName(customItem.getDisplayName().replace("%chance%", String.valueOf(builderMenu.getCurrentPercent())))
-                .setLore(customItem.getLore());
+                .setLore(customItem.getLore()
+                        .stream()
+                        .map(str -> str.replace("%chance%", String.valueOf(builderMenu.getCurrentPercent()))).toList()
+                );
 
         return new SimpleItem(builder.build()).getItemProvider();
     }
@@ -33,7 +36,7 @@ public class DisplayItem extends AbstractItem {
     @Override
     public void handleClick(@NotNull ClickType clickType, @NotNull Player player, @NotNull InventoryClickEvent event) {
         if(!player.isOp()) return;
-        customItem.setChance(builderMenu.getCurrentPercent());
+        this.customItem.setChance(builderMenu.getCurrentPercent());
         player.getInventory().addItem(customItem.getItem());
         player.closeInventory();
         AstroUtil.sendSuccess(player, "&a&l+1x " + customItem.getDisplayName().replace("%chance%", String.valueOf(this.builderMenu.getCurrentPercent())));
